@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: focused-saanvi-5e59fbd184-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-2b04fa-coll-61d7579d50824b1f98f2437dd4c75362/ # e.g. /infallible-naveen-... focused-saanvi-5e59fbd184/
+  scaleTargetRef:
+    name: focused-saanvi-5e59fbd184-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: focused-saanvi-5e59fbd184-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
